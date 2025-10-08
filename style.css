@@ -10,12 +10,18 @@ body{
     width: 100vw;
     height: 100vh;
     font-family: 'Montserrat', sans-serif;
-    background-color: #252525;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
 }
 
 i{
     font-size: 1.2rem;
     cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+i:hover{
+    color: #ff4500;
+    transform: scale(1.1);
 }
 
 a{
@@ -38,11 +44,12 @@ a{
     width: 100%;
     height: 85%;
     padding: 30px;
-    background-color: #111111;
+    background: linear-gradient(180deg, #0a0a0a 0%, #1a1a1a 100%);
     border-radius: 0 0 50px 50px;
     display: flex;
     justify-content: space-between;
     position: relative;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
 }
 
 /* Top Left section */
@@ -52,7 +59,19 @@ a{
     display: flex;
     flex-direction: column;
     gap: 20px;
-    border-right: 1px solid #444444;
+    border-right: 1px solid rgba(68, 68, 68, 0.3);
+}
+
+/* Add a subtle glow to the left panel */
+.left::after{
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 15%;
+    height: 100%;
+    background: radial-gradient(circle at top left, rgba(225, 54, 0, 0.05) 0%, transparent 50%);
+    pointer-events: none;
 }
 
 .name{
@@ -65,7 +84,11 @@ a{
 .name h1{
     font-size: 2.5rem;
     font-weight: 800;
-    color: #e13600;
+    background: linear-gradient(135deg, #ff4500 0%, #e13600 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 0 30px rgba(225, 54, 0, 0.3);
 }
 
 /* Nav container */
@@ -83,11 +106,14 @@ a{
     gap: 15px;
     padding: 6px 20px 6px 20px;
     border-radius: 10px;
+    transition: all 0.3s ease;
 }
 
 
 .navlinks:hover, .libraryInnerdiv div:hover, .playlistInnerdiv div:hover{
-    background-color: #e13600;
+    background: linear-gradient(135deg, #ff4500 0%, #e13600 100%);
+    transform: translateX(5px);
+    box-shadow: 0 4px 15px rgba(225, 54, 0, 0.3);
 }
 
 .navlinks h3, .libraryInnerdiv h4, .playlistInnerdiv h4{
@@ -142,9 +168,17 @@ a{
     padding: 0 10px;
     display: flex;
     align-items: center;
-    background-color: #252525;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
     justify-content: center;
     border-radius: 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.searchDiv:hover{
+    border-color: rgba(225, 54, 0, 0.5);
+    box-shadow: 0 4px 20px rgba(225, 54, 0, 0.2);
 }
 
 .searchDiv input{
@@ -182,8 +216,12 @@ a{
 
 .middle-top h4{
     font-size: 1.2rem;
-    font-weight: 500;
+    font-weight: 600;
     margin: 1rem 0;
+    background: linear-gradient(135deg, #ffffff 0%, #c0c0c0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
 }
 
 .artist-box{
@@ -201,23 +239,41 @@ a{
     cursor: pointer;
     overflow: hidden;
     position: relative;
+    transition: all 0.3s ease;
+    border-radius: 50%;
+    border: 3px solid transparent;
+}
+
+.artists:hover{
+    transform: translateY(-5px) scale(1.05);
+    border-color: #e13600;
+    box-shadow: 0 8px 25px rgba(225, 54, 0, 0.4);
 }
 
 .artists h4{
     width: 100%;
     position: absolute;
-    bottom: -10%;
+    bottom: 5%;
     color: #ffffff;
     font-size: 0.7rem;
-    font-weight: 500;
+    font-weight: 600;
     text-align: center;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+    background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.7) 100%);
+    padding: 8px 0 4px 0;
+    border-radius: 0 0 50% 50%;
 }
 
 .artists img{
     width: 100%;
     height: 100%;
     object-fit: cover;
-    border-radius: 10px;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.artists:hover img{
+    transform: scale(1.1);
 }
 
 /* Song section (to charts)*/
@@ -235,12 +291,17 @@ a{
     align-items: center;
     padding: 0 20px;
     border-radius: 10px;
-    background-color: #252525;
+    background: linear-gradient(135deg, rgba(37, 37, 37, 0.8) 0%, rgba(56, 56, 56, 0.4) 100%);
     cursor: pointer;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .song-div:hover{
-    background-color: #383838;
+    background: linear-gradient(135deg, rgba(225, 54, 0, 0.2) 0%, rgba(255, 69, 0, 0.1) 100%);
+    transform: translateX(5px);
+    border-color: rgba(225, 54, 0, 0.3);
+    box-shadow: 0 4px 20px rgba(225, 54, 0, 0.2);
 }
 
 .song-div{
@@ -265,7 +326,14 @@ a{
     width: 2.5rem;
     height: 2.5rem;
     overflow: hidden;
-    border-radius: 10px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+.song-div:hover .song-img{
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px rgba(225, 54, 0, 0.3);
 }
 
 .song-img img{
@@ -309,6 +377,12 @@ a{
 .right-top i{
     font-size: 1.5rem;
     cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.right-top i:hover{
+    color: #ff4500;
+    transform: scale(1.1);
 }
 
 .right-bottom{
@@ -323,6 +397,10 @@ a{
 .right-bottom h3{
     font-size: 1.2rem;
     font-weight: 600;
+    background: linear-gradient(135deg, #ffffff 0%, #c0c0c0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
 }
 
 /* album section */
@@ -333,7 +411,14 @@ a{
     flex-direction: column;
     border-radius: 10px;
     overflow: hidden;
-    background-color: #252525;
+    background: linear-gradient(135deg, rgba(37, 37, 37, 0.8) 0%, rgba(56, 56, 56, 0.4) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.3s ease;
+}
+
+.album-div:hover{
+    border-color: rgba(225, 54, 0, 0.3);
+    box-shadow: 0 8px 30px rgba(225, 54, 0, 0.2);
 }
 
 .album-info{
@@ -342,7 +427,7 @@ a{
     display: flex;
     align-items: center;
     padding: 10px 20px;
-    background-color: #383838;
+    background: linear-gradient(135deg, rgba(56, 56, 56, 0.8) 0%, rgba(37, 37, 37, 0.6) 100%);
     border-radius: 10px;
     gap: 20px;
 }
@@ -353,6 +438,13 @@ a{
     object-fit: contain;
     border-radius: 10px;
     overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    transition: all 0.3s ease;
+}
+
+.imgdiv:hover{
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(225, 54, 0, 0.3);
 }
 
 .imgdiv img{
@@ -371,7 +463,11 @@ a{
 
 .album-name h3{
     font-size: 1rem;
-    font-weight: 500;
+    font-weight: 600;
+    background: linear-gradient(135deg, #ffffff 0%, #c0c0c0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
 }
 
 .album-name h4{
@@ -409,7 +505,14 @@ a{
     justify-content: space-between;
     padding: 10px;
     cursor: pointer;
-    border-bottom: 1px solid #444444;
+    border-bottom: 1px solid rgba(68, 68, 68, 0.3);
+    transition: all 0.3s ease;
+}
+
+.song-list li div:hover{
+    background: linear-gradient(135deg, rgba(225, 54, 0, 0.1) 0%, rgba(255, 69, 0, 0.05) 100%);
+    border-bottom-color: rgba(225, 54, 0, 0.5);
+    transform: translateX(5px);
 }
 
 .song-list li div h4{
@@ -430,6 +533,9 @@ a{
     display: flex;
     justify-content: space-between;
     align-items: center;
+    background: rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 /* bottom left section */
@@ -444,11 +550,13 @@ a{
     cursor: pointer;
     padding: 7px;
     border-radius: 50%;
-    transition: background-color 0.3s ease;
+    transition: all 0.3s ease;
 }
 
 .controls i:hover{
-    background-color: #e13600;
+    background: linear-gradient(135deg, #ff4500 0%, #e13600 100%);
+    transform: scale(1.1);
+    box-shadow: 0 4px 15px rgba(225, 54, 0, 0.4);
 }
 
 /* Bottom middle section */
@@ -470,6 +578,13 @@ a{
     height: 4rem;
     border-radius: 10px;
     object-fit: cover;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+.songInfo img:hover{
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(225, 54, 0, 0.3);
 }
 
 .namecontainer h4{
@@ -487,18 +602,38 @@ a{
 .progressBar{
     /* min-width: 15rem; */
     width: 30vw;
-    height: 4px;
+    height: 6px;
     background-color: #444444;
     border-radius: 5px;
     cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.progressBar::before{
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(225, 54, 0, 0.1));
+    animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
 }
 
 .progressBar span{
     width: 60%;
     height: 100%;
-    background-color: #e13600;
+    background: linear-gradient(90deg, #ff4500 0%, #e13600 100%);
     border-radius: 5px;
     display: block;
+    position: relative;
+    box-shadow: 0 0 10px rgba(225, 54, 0, 0.5);
 }
 
 /* Bottom right section */
@@ -513,6 +648,12 @@ a{
 .volume i{
     font-size: 1.5rem;
     cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.volume i:hover{
+    color: #ff4500;
+    transform: scale(1.1);
 }
 
 .volume input[type="range"]{
@@ -520,6 +661,11 @@ a{
     background-color: #444444;
     border-radius: 5px;
     outline: none;
-    accent-color: #e13600;
+    accent-color: #ff4500;
     cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.volume input[type="range"]:hover{
+    accent-color: #e13600;
 }
