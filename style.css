@@ -377,6 +377,12 @@ a{
 .right-top i{
     font-size: 1.5rem;
     cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.right-top i:hover{
+    color: #ff4500;
+    transform: scale(1.1);
 }
 
 .right-bottom{
@@ -457,7 +463,11 @@ a{
 
 .album-name h3{
     font-size: 1rem;
-    font-weight: 500;
+    font-weight: 600;
+    background: linear-gradient(135deg, #ffffff 0%, #c0c0c0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
 }
 
 .album-name h4{
@@ -638,6 +648,12 @@ a{
 .volume i{
     font-size: 1.5rem;
     cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.volume i:hover{
+    color: #ff4500;
+    transform: scale(1.1);
 }
 
 .volume input[type="range"]{
